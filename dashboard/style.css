@@ -1,0 +1,16 @@
+:root{font:16px/1.55 'Segoe UI',sans-serif;color:#173349;background:#f3f6f9}
+*{box-sizing:border-box}body{margin:0}header{background:#102c40;color:white;padding:25px max(5vw,calc(50vw - 560px)) 0}
+main{margin:28px auto;max-width:1120px;width:90%}h1{font-size:clamp(24px,3.5vw,38px);line-height:1.22;margin:0 0 18px}
+h2{font-size:21px;margin:0 0 12px}p{margin:8px 0 16px}
+button,input,select{font:inherit;border:1px solid #bfccd4;color:#173349;border-radius:6px;padding:8px 13px;background:#fff;min-width:0;max-width:100%}
+button{cursor:pointer;background:#05685e;color:white;border-color:transparent;font-weight:600}button:disabled{opacity:.55}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav button{background:transparent;border-radius:0;border-bottom:4px solid transparent;padding:9px 0;color:#c1d5e6}
+nav button[aria-pressed=true]{color:white;border-color:#68d2c3}
+.panel,form{background:white;padding:20px;border:1px solid #d9e2e8;border-radius:10px;margin-bottom:18px;overflow:auto}
+form,.filters{display:flex;gap:14px;align-items:end;flex-wrap:wrap}label{font-weight:600;font-size:14px;display:grid;gap:5px;flex:1 1 110px}label:nth-child(2){flex:2 1 180px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{padding:8px 10px;border-bottom:1px solid #e5ebef;text-align:right}td:first-child,th:first-child{text-align:left}
+th{font-size:13px;color:#445b6c;background:#ecf2f6}tbody tr:hover{background:#f1fbf9}
+.grid{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+.graph{display:grid;gap:8px;margin:18px 0}.edge{display:grid;grid-template-columns:minmax(90px,1fr) 1fr minmax(120px,1.4fr);align-items:center;gap:8px}.node{padding:6px 9px;background:#ebf4f8;border-radius:5px}.line{height:1px;background:#599812}.match{background:#f9e9d9}.note{color:#456074}.error{color:#98390d}input[type=range]{width:100%;accent-color:#08796f}.filters{margin-bottom:16px}.filters label{flex:0 1 200px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.panel{padding:14px}nav{gap:12px}nav button{font-size:14px}}
