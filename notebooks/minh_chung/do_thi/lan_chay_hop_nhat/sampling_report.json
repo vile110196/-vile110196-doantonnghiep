@@ -1,0 +1,126 @@
+{
+  "status": "PASS",
+  "completed_at_utc": "2026-12-26T22:09:13.924739+00:00",
+  "readiness": "Pre-training data pipeline and sampler checks complete; model training not performed.",
+  "source_graph_report_sha256": "f03c94392f5d86c314a0b885df703ab7e22aad85e1030beeb949284f42c8264d",
+  "checks": {
+    "index_full_scan": {
+      "rows_checked": 123591534,
+      "source_train_events": 61795767,
+      "every_event_twice": true,
+      "endpoints_timestamps_behaviors_match_source": true,
+      "all_nodes_sorted": true,
+      "cold_nodes_empty": true
+    },
+    "neighbor_query_tests": 48,
+    "negative_query_tests": 1024,
+    "negative_no_candidate_tests": 1,
+    "regression_tests": [
+      {
+        "name": "same_timestamp_neighbors_excluded",
+        "passed": true
+      },
+      {
+        "name": "past_neighbors_only",
+        "passed": true
+      },
+      {
+        "name": "future_positive_not_used_as_exclusion",
+        "passed": true
+      },
+      {
+        "name": "static_excludes_full_train_positives",
+        "passed": true
+      },
+      {
+        "name": "no_candidates_before_first_timestamp",
+        "passed": true
+      },
+      {
+        "name": "future_neighbor_fault_is_detected",
+        "passed": true
+      },
+      {
+        "name": "same_timestamp_fault_is_detected",
+        "passed": true
+      },
+      {
+        "name": "non_train_neighbor_fault_is_detected",
+        "passed": true
+      },
+      {
+        "name": "positive_as_negative_fault_is_detected",
+        "passed": true
+      },
+      {
+        "name": "cold_negative_fault_is_detected",
+        "passed": true
+      },
+      {
+        "name": "invalid_node_rejected",
+        "passed": true
+      },
+      {
+        "name": "partial_timestamp_group_rejected",
+        "passed": true
+      },
+      {
+        "name": "train_order_fault_is_detected",
+        "passed": true
+      },
+      {
+        "name": "wrong_split_event_rejected",
+        "passed": true
+      },
+      {
+        "name": "predict_then_commit_frozen_eval_checkpoint_reset",
+        "passed": true
+      }
+    ],
+    "timestamp_groups": 518400
+  },
+  "protocol": {
+    "training_graph": "LightGCN unique pairs from Train only; normalization uses Train degrees.",
+    "static_negatives": "Uniform Train items excluding all known Train positives of the user; no Validation/Test labels.",
+    "temporal_neighbors": "Train-only, timestamp < query, same-timestamp excluded, explicit mask for padding.",
+    "temporal_negatives": "Train items first observed strictly before query; exclude current positive and strict-past user positives, never future positives.",
+    "no_negative_policy": "Raise NoCandidates; skip negative loss for that query and record count; do not draw a future item.",
+    "memory_schedule": "Predict complete timestamp group before Train commit; frozen validation/test; each evaluation starts from completed Train checkpoint.",
+    "target_behavior": [
+      "pv",
+      "fav",
+      "cart",
+      "buy"
+    ],
+    "ranking": "Full Train-item catalog; repeats allowed; event-level next-item Recall@20/NDCG@20.",
+    "metric_denominator": "All target events incl. cold; report full-set and warm-only separately, with coverage; sampled negatives are training tests, not full-ranking metrics.",
+    "cold_start": "Use outputs/03_id_mapping/cold_start_policy.json and cold_start_runtime.py.",
+    "seed": 20261118,
+    "initial_timestamp_events_without_historical_candidates": 159,
+    "model_scope_limit": "No learned model or neural TGN memory has been trained; scheduling guard and samplers must be used by the later training loop."
+  },
+  "query_test_scope": "Deterministic finite query suite plus synthetic faults; full index provenance scanned, not exhaustive possible queries.",
+  "artifacts_sha256": {
+    "evaluation_and_sampling_protocol.json": "ea5785a879727194133c2895a7763fb06800d3d265e54abcff79dc8d6804f366",
+    "index_full_audit.json": "1fe1eaeee14bb1897b37a8891af741ea790e7906398de99837356609690cb1ed",
+    "leakage_regression_tests.csv": "5a8d78759c87c4aa6c378195e35b213fed21fdff4020e73bdb5c30b35ab3394d",
+    "real_negative_tests.csv": "9392a150923930c6a06538c5537afca2b5cf55c1ab6d127b52975bf4bffb9c7c",
+    "real_neighbor_tests.csv": "930c5fdb47643589c893fb6c5069e8c7b7ba0947aa80a741b0130cc511e67f4c",
+    "sampling_runtime.py": "5f03309a2c89cbf8aacdbe2b0cd92cacdbe03aa7480fb8af74fc7d89fb133cb0",
+    "synthetic_index\\behaviors.npy": "1c56f48c25ed316f878cb67a316e1810922720833572b8c8812d87ca9c26acc3",
+    "synthetic_index\\event_ids.npy": "c178b03f0aedc6b476acc538fe16930b34fe6a3088ffef3d88a94f421571481c",
+    "synthetic_index\\indptr.npy": "6488af00034562b148d3e408d521e5a4c35d0f91a178cc7209d04e8adf2aed9c",
+    "synthetic_index\\neighbors.npy": "ef85b200e7d6380c6dfcd6d16406bf36c3a835bb1a58aa5a6c04be06b7ab2edf",
+    "synthetic_index\\timestamps.npy": "b173f0c2d6afc3f2b49a002b586ec1cfc49b4ab75fe4ec9563aba9013b25ac74",
+    "temporal_candidate_first_seen_sorted.npy": "de2bb742fc149ba0838f83c07a28973fc2ef909582ff0db46b732c054d0988db",
+    "temporal_candidate_order.npy": "7eb0262b61879da5fc008a7375208a173d206e67dd72a94e04bbaf7e32ed7e7e",
+    "train_item_first_seen.npy": "8e323c54fad8839222dfb4f9f90fd5aeeee0b9ab2d0c53f154413ae863e197bd",
+    "train_temporal_index\\behaviors.npy": "6ccaa2b13050a35d6fa78e4e8206fc02e439f45db1935476898f911ae8ded663",
+    "train_temporal_index\\event_ids.npy": "ae2b1794933c35143c3f2b01db450f80d0bf6e783006a6113a027b04e6dd3204",
+    "train_temporal_index\\indptr.npy": "eb6f16dc00a02125bd9400c23e777ca3b5a46ae5f2aba3bd04909191fde78697",
+    "train_temporal_index\\neighbors.npy": "926b2e7b7e3d68c58c294f1b4585f5d81059b927f0e3e833ad77741e42ac77a9",
+    "train_temporal_index\\timestamps.npy": "3d18fa10b15547708b3e40045424b61601875c1c09bf1363b479ec159163667c",
+    "train_timestamp_group_ends.npy": "44d8bd68ed5e7c3395193243e4248a2433c38eea2b90acd5f0261eb2b9ee8da2",
+    "train_timestamp_group_starts.npy": "f29a2fff89aa58173d61e8835071726e75c5949a7c21ba52c43e12a96baf9efe"
+  }
+}

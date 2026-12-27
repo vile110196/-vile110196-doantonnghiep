@@ -1,0 +1,137 @@
+{
+  "status": "PASS",
+  "completed_at_utc": "2026-11-18T16:06:10.242044+00:00",
+  "sampling": false,
+  "source_mapping_report_sha256": "3b4027fba7f5681eb1380a9469f02fbd51573ceb0a252461839a232490a82368",
+  "temporal_rows": 100095231,
+  "temporal_exact_roundtrip": [
+    {
+      "split": "train",
+      "compared_rows": 61795767,
+      "mismatched_rows": 0
+    },
+    {
+      "split": "validation",
+      "compared_rows": 10859436,
+      "mismatched_rows": 0
+    },
+    {
+      "split": "test",
+      "compared_rows": 27440028,
+      "mismatched_rows": 0
+    }
+  ],
+  "temporal_array_checks": [
+    {
+      "split": "train",
+      "rows": 61795767,
+      "sorted": true,
+      "ids_valid": true,
+      "event_ids_contiguous": true
+    },
+    {
+      "split": "validation",
+      "rows": 10859436,
+      "sorted": true,
+      "ids_valid": true,
+      "event_ids_contiguous": true
+    },
+    {
+      "split": "test",
+      "rows": 27440028,
+      "sorted": true,
+      "ids_valid": true,
+      "event_ids_contiguous": true
+    }
+  ],
+  "graph_pair_mismatches": 0,
+  "data_manifest": {
+    "lightgcn": {
+      "n_users": 987717,
+      "n_items": 3490684,
+      "n_nodes": 4478401,
+      "unique_pairs": 48003309,
+      "directed_edges": 96006618,
+      "item_node_offset": 987717,
+      "edge_index_shape": [
+        2,
+        96006618
+      ],
+      "edge_index_dtype": "int64",
+      "weight_dtype": "float32",
+      "normalization": "D^-1/2 A D^-1/2 from Train unique pairs, undirected, no self-loops",
+      "positive_csr": "train_positive_indptr.npy + train_positive_items.npy, local item indices"
+    },
+    "tgn": {
+      "n_users": 987991,
+      "n_items": 4161138,
+      "n_nodes": 5149129,
+      "item_node_offset": 987991,
+      "timestamp_unit": "seconds",
+      "behavior_encoding": {
+        "pv": 0,
+        "fav": 1,
+        "cart": 2,
+        "buy": 3
+      },
+      "sort_key": [
+        "timestamp",
+        "source_record_id"
+      ],
+      "same_timestamp_policy": "Strict history timestamp < query timestamp; events at the same timestamp must be predicted together before any commit.",
+      "event_id": "Contiguous global chronological index; local NPY row = event_id - split event_offset",
+      "splits": [
+        {
+          "split": "train",
+          "path": "outputs\\04_graph_temporal\\temporal\\train\\events.parquet",
+          "rows": 61795767,
+          "event_offset": 0,
+          "event_end_exclusive": 61795767
+        },
+        {
+          "split": "validation",
+          "path": "outputs\\04_graph_temporal\\temporal\\validation\\events.parquet",
+          "rows": 10859436,
+          "event_offset": 61795767,
+          "event_end_exclusive": 72655203
+        },
+        {
+          "split": "test",
+          "path": "outputs\\04_graph_temporal\\temporal\\test\\events.parquet",
+          "rows": 27440028,
+          "event_offset": 72655203,
+          "event_end_exclusive": 100095231
+        }
+      ]
+    }
+  },
+  "artifacts_sha256": {
+    "data_manifest.json": "fbe156eaf21ad0b8e08448882c9c6e10096a90df4f9a21b366377d22c28ecda0",
+    "lightgcn\\edge_index.npy": "aff4b24afb5e08dacdf2fed415b09532dc5789d1b8290baa01190a428135e28c",
+    "lightgcn\\item_degree.npy": "4af227df173d1ba5fecfc615b2601eb52469672bd41fc054e2e180b4fca4d7eb",
+    "lightgcn\\normalized_edge_weight.npy": "b680a2e4cfc780b7df7881cc5b6d206fd265a6b5783eb4c0364f4f9d37049ea5",
+    "lightgcn\\train_positive_indptr.npy": "75c8c41e0eb7c0b538d16a7b1a69d21624937d59bfdb3aa5259671b932a38a54",
+    "lightgcn\\train_positive_items.npy": "e10137cf0cff90bb1af6e49fd626f5c44723df0a79559de192e824f4d3cb6b1e",
+    "lightgcn\\train_user_item_pairs.parquet": "9989010f7e4f3cda6c607fe7a9d9ed5c8e490335ae24fa63dada38392a90228d",
+    "lightgcn\\user_degree.npy": "10dcd2e44b6a54856f592eb1fe23c1abe2a9039eff8f66376980759bfd2de953",
+    "source_manifest.csv": "4f5b505f1a66218c2fad172b5025f21d98fb3f77fe8c0f56aa4b5be459714107",
+    "temporal\\test\\behavior_id.npy": "81cdf09dcc402d13b55c97c52c6c1ce166290d586273744fef779ee3f90c87f8",
+    "temporal\\test\\events.parquet": "1ce1d13cb6a14fede7be6b7aa0c43c0c5531d995b7e0dbd79a3d5e47e814ecf9",
+    "temporal\\test\\item_index.npy": "fc5ded1c2f650cf137b971fa61ba9a9e96e709343c7e1961755b74d74116e5ea",
+    "temporal\\test\\timestamp.npy": "9e54745d77098371d2c3a3505fb6089b6d70e428cbb4227697635735941e69ff",
+    "temporal\\test\\user_index.npy": "3990ea2d2d3fee9500fc505606e72c893b74e00bbf2f5d66caa84182044ff3e4",
+    "temporal\\train\\behavior_id.npy": "1d685fa90465e0f236271d22afd0fc4f3097615bbc93c2e4bc6f626d73a0eb6d",
+    "temporal\\train\\events.parquet": "670bd088b7877d4867b579cf1539e6f584cfa7666661ca21052fa00645108c15",
+    "temporal\\train\\item_index.npy": "b07baf372b65c294510560bca2bfaac34fdd526084f31c24e9c1d0e1bc686075",
+    "temporal\\train\\timestamp.npy": "fb12516cebca70a01e96217f2e123cc9de2be73164bfa99326cb719aff142601",
+    "temporal\\train\\user_index.npy": "2958ec629e258e82a992dbdb41a8a4195bd457f8b44043041047e81da6683cc0",
+    "temporal\\validation\\behavior_id.npy": "0900519a4d9b5e852afd35ca7a33498b9da4e724c7f33f04ae7f5dffb3cbb199",
+    "temporal\\validation\\events.parquet": "8ca299db3243c4200dfd14549fa0f732052a77d88d73b95c2aa378810f6c174c",
+    "temporal\\validation\\item_index.npy": "5b4364985e3a59ccb669fa64e2c1686085f6b2e859ee91a4a9ae82ba3071d593",
+    "temporal\\validation\\timestamp.npy": "93d4a5fcd87d2eebfe2452be6c8059584f149caca9d9c1989467b3a67030f66c",
+    "temporal\\validation\\user_index.npy": "01678f57621e939b54b7c1d1d3bbead5ecc0d28ffe2a848b974942ee88c81f92",
+    "temporal_array_checks.csv": "3142385c829c336d6d04af7252577ddecb30209f4b399d60488ae637ee95aab7",
+    "temporal_exact_roundtrip.csv": "249971608cdb56c762d578cdf738c777511d3ba37791b3db82a8cf21ce60aa13",
+    "temporal_manifest.csv": "6cff06aea2eef5e6dae883e5f222e6103194cbc6d9e1a94fef03f6c2e2a3782c"
+  }
+}

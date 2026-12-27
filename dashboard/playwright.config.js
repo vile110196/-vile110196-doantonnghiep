@@ -1,8 +1,8 @@
 const path = require('node:path');
 const { defineConfig } = require('@playwright/test');
 
-const dashboardUrl = process.env.CDTN_DASHBOARD_URL;
-const executablePath = process.env.CDTN_CHROME;
+const dashboardUrl = process.env.DATN_DASHBOARD_URL;
+const executablePath = process.env.DATN_CHROME;
 const localUrl = 'http://127.0.0.1:8775';
 
 module.exports = defineConfig({

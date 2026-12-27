@@ -1,0 +1,562 @@
+{
+  "status": "STAGE_COMPLETE",
+  "stage": 3,
+  "completed_at_utc": "2026-11-19T04:20:53.763374+00:00",
+  "passed_items": 7,
+  "total_items": 7,
+  "previous_stage_sha256": "f694a01a40d2f81b51da907815d4ef65c396b1edb9e7debf6a6780ee518c4c1a",
+  "seed": 20261118,
+  "training": {
+    "popularity": {
+      "training_complete": true,
+      "model": "popularity",
+      "source_split": "train",
+      "train_events": 61795767,
+      "n_items": 3490684,
+      "applies_to": "Every user, not only cold-start",
+      "fingerprint": {
+        "stage2": "f694a01a40d2f81b51da907815d4ef65c396b1edb9e7debf6a6780ee518c4c1a",
+        "graph": "fabc9fc2c912844ad6b5b3d63851dbcad5c0cc7bbdbf5b726e60bce8b7961039",
+        "sampling": "b60071735f42d26182cc847385c7e6d970db84796cb166b9eda652c11258b43e"
+      },
+      "model_sha256": "ae30c8095867688c7d3a8328ffe8682690f153beff13da5b0cd7e43fb730a1c0"
+    },
+    "bpr-mf": {
+      "config": {
+        "seed": 20261118,
+        "epochs": 3,
+        "dim": 16,
+        "device": "cuda",
+        "layers": 1,
+        "batch_size": 65536,
+        "mf_lr": 0.01,
+        "light_lr": 0.003,
+        "tgn_lr": 0.001,
+        "regularization": 0.0001,
+        "history_k": 5,
+        "checkpoint_groups": 10000,
+        "target_behavior": [
+          "pv",
+          "fav",
+          "cart",
+          "buy"
+        ],
+        "tgn_evaluation": "per_event_timestamp_frozen_train_memory",
+        "full_train_events": 61795767
+      },
+      "fingerprint": {
+        "stage2": "f694a01a40d2f81b51da907815d4ef65c396b1edb9e7debf6a6780ee518c4c1a",
+        "graph": "fabc9fc2c912844ad6b5b3d63851dbcad5c0cc7bbdbf5b726e60bce8b7961039",
+        "sampling": "b60071735f42d26182cc847385c7e6d970db84796cb166b9eda652c11258b43e"
+      },
+      "completed_epochs": 3,
+      "examples_processed": 185387301,
+      "training_complete": true
+    },
+    "lightgcn": {
+      "config": {
+        "seed": 20261118,
+        "epochs": 10,
+        "dim": 16,
+        "device": "cuda",
+        "layers": 1,
+        "batch_size": 65536,
+        "mf_lr": 0.01,
+        "light_lr": 0.003,
+        "tgn_lr": 0.001,
+        "regularization": 0.0001,
+        "history_k": 5,
+        "checkpoint_groups": 10000,
+        "target_behavior": [
+          "pv",
+          "fav",
+          "cart",
+          "buy"
+        ],
+        "tgn_evaluation": "per_event_timestamp_frozen_train_memory",
+        "full_train_events": 61795767
+      },
+      "fingerprint": {
+        "stage2": "f694a01a40d2f81b51da907815d4ef65c396b1edb9e7debf6a6780ee518c4c1a",
+        "graph": "fabc9fc2c912844ad6b5b3d63851dbcad5c0cc7bbdbf5b726e60bce8b7961039",
+        "sampling": "b60071735f42d26182cc847385c7e6d970db84796cb166b9eda652c11258b43e"
+      },
+      "completed_epochs": 10,
+      "examples_processed": 617957670,
+      "training_complete": true
+    },
+    "tgn": {
+      "config": {
+        "seed": 20261118,
+        "epochs": 1,
+        "dim": 16,
+        "device": "cuda",
+        "layers": 1,
+        "batch_size": 65536,
+        "mf_lr": 0.01,
+        "light_lr": 0.003,
+        "tgn_lr": 0.001,
+        "regularization": 0.0001,
+        "history_k": 5,
+        "checkpoint_groups": 10000,
+        "target_behavior": [
+          "pv",
+          "fav",
+          "cart",
+          "buy"
+        ],
+        "tgn_evaluation": "per_event_timestamp_frozen_train_memory",
+        "full_train_events": 61795767
+      },
+      "fingerprint": {
+        "stage2": "f694a01a40d2f81b51da907815d4ef65c396b1edb9e7debf6a6780ee518c4c1a",
+        "graph": "fabc9fc2c912844ad6b5b3d63851dbcad5c0cc7bbdbf5b726e60bce8b7961039",
+        "sampling": "b60071735f42d26182cc847385c7e6d970db84796cb166b9eda652c11258b43e"
+      },
+      "next_train": 61795767,
+      "completed_groups": 518400,
+      "training_complete": true,
+      "positive_loss_examples": 61795767,
+      "negative_loss_examples": 61795608,
+      "execution_backend_history": [
+        {
+          "backend": "eager",
+          "first_group": 1,
+          "last_completed_group": 30000
+        },
+        {
+          "backend": "cuda-graph/fused-adam",
+          "first_group": 30001,
+          "last_completed_group": 180000
+        },
+        {
+          "backend": "cuda-graph/fused-adam/three-capacities",
+          "first_group": 180001,
+          "last_completed_group": 518400
+        }
+      ]
+    }
+  },
+  "validation": {
+    "popularity": {
+      "events": 10859436,
+      "metrics": [
+        {
+          "model": "popularity",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "all",
+          "events": 10859436,
+          "recall_at_20": 0.0031669232177435366,
+          "ndcg_at_20": 0.001200375463633779,
+          "hits": 34391,
+          "ndcg_sum": 13035.40052330135,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "popularity",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "warm",
+          "events": 10532839,
+          "recall_at_20": 0.0032647418231684733,
+          "ndcg_at_20": 0.0012374907812825076,
+          "hits": 34387,
+          "ndcg_sum": 13034.291163232867,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "popularity",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "pv",
+          "events": 9718959,
+          "recall_at_20": 0.0032362519483825378,
+          "ndcg_at_20": 0.0012324039434040762,
+          "hits": 31453,
+          "ndcg_sum": 11977.683397382536,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "popularity",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "fav",
+          "events": 307115,
+          "recall_at_20": 0.0028881689269491884,
+          "ndcg_at_20": 0.0010581761375815493,
+          "hits": 887,
+          "ndcg_sum": 324.9817644933575,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "popularity",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "cart",
+          "events": 623346,
+          "recall_at_20": 0.0027881786359421575,
+          "ndcg_at_20": 0.0010187909112409842,
+          "hits": 1738,
+          "ndcg_sum": 635.0592393584226,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "popularity",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "buy",
+          "events": 210016,
+          "recall_at_20": 0.0014903626390370258,
+          "ndcg_at_20": 0.0004650889554462195,
+          "hits": 313,
+          "ndcg_sum": 97.67612206699323,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        }
+      ],
+      "full_catalog": true,
+      "event_timestamp_scoring": false
+    },
+    "bpr-mf": {
+      "events": 10859436,
+      "metrics": [
+        {
+          "model": "bpr-mf",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "all",
+          "events": 10859436,
+          "recall_at_20": 0.004699967843633869,
+          "ndcg_at_20": 0.0017554223925148199,
+          "hits": 51039,
+          "ndcg_sum": 19062.897124481566,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "bpr-mf",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "warm",
+          "events": 10532839,
+          "recall_at_20": 0.004845322329525782,
+          "ndcg_at_20": 0.0018097483275319299,
+          "hits": 51035,
+          "ndcg_sum": 19061.787764413086,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "bpr-mf",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "pv",
+          "events": 9718959,
+          "recall_at_20": 0.004806173171427105,
+          "ndcg_at_20": 0.0017938056937982436,
+          "hits": 46711,
+          "ndcg_sum": 17433.923991991684,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "bpr-mf",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "fav",
+          "events": 307115,
+          "recall_at_20": 0.003949660550608078,
+          "ndcg_at_20": 0.0015348758189130563,
+          "hits": 1213,
+          "ndcg_sum": 471.3833871254833,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "bpr-mf",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "cart",
+          "events": 623346,
+          "recall_at_20": 0.003696181574919868,
+          "ndcg_at_20": 0.0013502765121172742,
+          "hits": 2304,
+          "ndcg_sum": 841.6894627222545,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "bpr-mf",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "buy",
+          "events": 210016,
+          "recall_at_20": 0.0038616105439585554,
+          "ndcg_at_20": 0.0015041724565848353,
+          "hits": 811,
+          "ndcg_sum": 315.90028264212077,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        }
+      ],
+      "full_catalog": true,
+      "event_timestamp_scoring": false
+    },
+    "lightgcn": {
+      "events": 10859436,
+      "metrics": [
+        {
+          "model": "lightgcn",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "all",
+          "events": 10859436,
+          "recall_at_20": 3.536095244725417e-05,
+          "ndcg_at_20": 1.678648272459663e-05,
+          "hits": 384,
+          "ndcg_sum": 182.29173481286273,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "lightgcn",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "warm",
+          "events": 10532839,
+          "recall_at_20": 3.607764250455172e-05,
+          "ndcg_at_20": 1.720166564250905e-05,
+          "hits": 380,
+          "ndcg_sum": 181.18237474437936,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "lightgcn",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "pv",
+          "events": 9718959,
+          "recall_at_20": 3.477738716667084e-05,
+          "ndcg_at_20": 1.6374528750891547e-05,
+          "hits": 338,
+          "ndcg_sum": 159.14337357423616,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "lightgcn",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "fav",
+          "events": 307115,
+          "recall_at_20": 1.953665565016362e-05,
+          "ndcg_at_20": 6.255751397802665e-06,
+          "hits": 6,
+          "ndcg_sum": 1.9212350905361653,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "lightgcn",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "cart",
+          "events": 623346,
+          "recall_at_20": 2.887641855406147e-05,
+          "ndcg_at_20": 1.1852212705445443e-05,
+          "hits": 18,
+          "ndcg_sum": 7.388029381088595,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "lightgcn",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "buy",
+          "events": 210016,
+          "recall_at_20": 0.00010475392351058967,
+          "ndcg_at_20": 6.589544019028034e-05,
+          "hits": 22,
+          "ndcg_sum": 13.839096767001914,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        }
+      ],
+      "full_catalog": true,
+      "event_timestamp_scoring": false
+    },
+    "tgn": {
+      "events": 10859436,
+      "metrics": [
+        {
+          "model": "tgn",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "all",
+          "events": 10859436,
+          "recall_at_20": 0.003232304145445491,
+          "ndcg_at_20": 0.0012433161413285892,
+          "hits": 35101,
+          "ndcg_sum": 13501.712064524769,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "tgn",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "warm",
+          "events": 10532839,
+          "recall_at_20": 0.0033321500499532935,
+          "ndcg_at_20": 0.0012817629420193628,
+          "hits": 35097,
+          "ndcg_sum": 13500.602704456283,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "tgn",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "pv",
+          "events": 9718959,
+          "recall_at_20": 0.003237177973484609,
+          "ndcg_at_20": 0.0012449165006155004,
+          "hits": 31462,
+          "ndcg_sum": 12099.292427905524,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "tgn",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "fav",
+          "events": 307115,
+          "recall_at_20": 0.002845839506373834,
+          "ndcg_at_20": 0.001116766014560886,
+          "hits": 874,
+          "ndcg_sum": 342.9755945618665,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "tgn",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "cart",
+          "events": 623346,
+          "recall_at_20": 0.0027127790986065524,
+          "ndcg_at_20": 0.001016688561255952,
+          "hits": 1691,
+          "ndcg_sum": 633.7487479046526,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        },
+        {
+          "model": "tgn",
+          "seed": 20261118,
+          "split": "validation",
+          "group": "buy",
+          "events": 210016,
+          "recall_at_20": 0.0051138960841078775,
+          "ndcg_at_20": 0.002026966012840451,
+          "hits": 1074,
+          "ndcg_sum": 425.69529415270017,
+          "catalog_size": 3490684,
+          "exact_full_catalog_metric": true
+        }
+      ],
+      "full_catalog": true,
+      "event_timestamp_scoring": true
+    }
+  },
+  "test_evaluated": false,
+  "acceptance": [
+    {
+      "item": "Popularity baseline độc lập",
+      "passed": true
+    },
+    {
+      "item": "MF-BPR",
+      "passed": true
+    },
+    {
+      "item": "LightGCN BPR",
+      "passed": true
+    },
+    {
+      "item": "TGN memory-attention",
+      "passed": true
+    },
+    {
+      "item": "Causal neural memory full replay",
+      "passed": true
+    },
+    {
+      "item": "Huấn luyện đầy đủ Train",
+      "passed": true
+    },
+    {
+      "item": "Checkpoint và Validation metrics thật",
+      "passed": true
+    }
+  ],
+  "unit_tests": {
+    "status": "PASS",
+    "tests_run": 17,
+    "failures": 0,
+    "errors": 0,
+    "torch": "2.10.0+cu126"
+  },
+  "architecture_note": "TGN custom memory-attention variant, not official-paper reproduction; CPU integration evidence retained separately.",
+  "configuration": {
+    "seed": 20261118,
+    "dim": 16,
+    "mf_epochs": 3,
+    "lightgcn_epochs": 10,
+    "tgn_epochs": 1,
+    "evaluation": "TGN per-event timestamp; frozen completed Train memory; full catalogue exact rank",
+    "torch": "2.10.0+cu126",
+    "gpu": "Quadro T2000 with Max-Q Design",
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "fingerprint": {
+    "stage2": "f694a01a40d2f81b51da907815d4ef65c396b1edb9e7debf6a6780ee518c4c1a",
+    "graph": "fabc9fc2c912844ad6b5b3d63851dbcad5c0cc7bbdbf5b726e60bce8b7961039",
+    "sampling": "b60071735f42d26182cc847385c7e6d970db84796cb166b9eda652c11258b43e"
+  },
+  "artifact_reports_sha256": {
+    "popularity\\20261118\\training_status.json": "d997f9a74b6ede189ee880483f10b761cfb2558b743620c0de628ced04015a81",
+    "popularity\\20261118\\validation_evaluation_report.json": "cca6a88446251461df22a3cc73d111a64f8f4b7e9ca3b4fd5796d87be7a14c6e",
+    "popularity\\20261118\\validation_metrics.csv": "1dabdbed1272e89b52f04bb4eb4f695f8d01e7ddc0d8058f3272d4c2db9b415b",
+    "bpr-mf\\20261118\\training_status.json": "7402e094309705a0958f967dab70a4d552c6aad442903bb81adaeeddec1d490f",
+    "bpr-mf\\20261118\\validation_evaluation_report.json": "ee43693f560ca3e39d43e53ac15d447a197a48ef5f75e80a0ef7fedd08ff5ab1",
+    "bpr-mf\\20261118\\validation_metrics.csv": "25fa920fdf833cab09ccf1c55fc43088c6c9ca342af2a02bf69472044eb1af03",
+    "lightgcn\\20261118\\training_status.json": "6b26fcd2230a340923bb65a7ce691601430050c8299032a08f6d08b6ef398d20",
+    "lightgcn\\20261118\\validation_evaluation_report.json": "9e612aadcb1610feccc29e4804af6f7921879cbbc325785aba53ad01073b3425",
+    "lightgcn\\20261118\\validation_metrics.csv": "cf39e599847be06b9538c1fe3b952432a7369dc8c3034a736f1e1afcc08bb572",
+    "tgn\\20261118\\training_status.json": "62bdddf103b7309eaaddfbf6f40399c22755dd6dae3218ed85c813567783a76a",
+    "tgn\\20261118\\validation_evaluation_report.json": "71d7d5b8b8ecbde9d662e1a71645a36197a6fab89c9c73d16565e9095b55d9a9",
+    "tgn\\20261118\\validation_metrics.csv": "ebc0ec1ed8a98fbefdb13c2eca34f317e368147aad00e414b64be003761b933d"
+  },
+  "checkpoint_artifacts_sha256": {
+    "popularity\\20261118\\popularity_model.npz": "ae30c8095867688c7d3a8328ffe8682690f153beff13da5b0cd7e43fb730a1c0",
+    "bpr-mf\\20261118\\last.pt": "45260823882ffeac9362dcfd5b52fa15413cf38331de9913d9c11926e41b0cf2",
+    "lightgcn\\20261118\\last.pt": "9c4efad148d756447e1fed6fbec581d2d7214aef6b16256c4000d71efd1a0657",
+    "tgn\\20261118\\last.pt": "155d7d59a941ab6c44bd596af99eb0c79a29171b58eebe9c8c94c4b8042864a1",
+    "bpr-mf\\20261118\\user_embeddings.npy": "ca7dbf6e4c33bbfce66faa40781991fb7556a38498704b1b995326bb4ab1fefd",
+    "bpr-mf\\20261118\\item_embeddings.npy": "aaeca3195f89e0a9d83f221481918d75db12d8787c9ab3a435778cdeec32fbec",
+    "lightgcn\\20261118\\user_embeddings.npy": "fb603351c3bbcd846ff52ec6ad2b5821f1112c62ecdef8d5b0aa4bc77fead4a3",
+    "lightgcn\\20261118\\item_embeddings.npy": "ed75eec465917fbfd0506ead1b993be45e3c9c8bfd3c44f18ddb29b9bc4d8226",
+    "tgn\\20261118\\frozen_memory.npy": "ce5638c069d66953ef160ed25448c001b2be4394fd27dedf5a5eeee0870d34b3"
+  }
+}

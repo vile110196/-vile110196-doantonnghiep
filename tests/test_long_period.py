@@ -4,8 +4,8 @@ from unittest.mock import patch
 
 import torch
 
-from cdtn.ranking import evaluate_days
-from cdtn.retailrocket_long import DATES,split_boundaries
+from datn.ranking import evaluate_days
+from datn.retailrocket_long import DATES,split_boundaries
 
 
 class EventLog:
@@ -46,7 +46,7 @@ class TestLongPeriod(unittest.TestCase):
         def snapshot(model,data,day,counts):
             self.assertEqual(counts.pop.sum().item(),len(model.observed))
             return day,tuple(model.observed)
-        with patch("cdtn.ranking.evaluate",side_effect=snapshot):
+        with patch("datn.ranking.evaluate",side_effect=snapshot):
             rolling = list(evaluate_days(EventLog(False),Calendar(),2,6))
             frozen = list(evaluate_days(EventLog(True),Calendar(),2,6))
         self.assertEqual(rolling,[(2,(0,1)),(3,(0,1,2)),(5,(0,1,2,3,4))])

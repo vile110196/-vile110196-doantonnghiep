@@ -3,9 +3,9 @@ from types import SimpleNamespace
 
 import torch
 
-from cdtn.intent import PairHistory,IntentOnly,hard_negatives,balanced_loss
-from cdtn.run import parser,build,train_epoch
-from cdtn.ranking import replay
+from datn.intent import PairHistory,IntentOnly,hard_negatives,balanced_loss
+from datn.run import parser,build,train_epoch
+from datn.ranking import replay
 
 class Tiny:
     users = list(range(3))

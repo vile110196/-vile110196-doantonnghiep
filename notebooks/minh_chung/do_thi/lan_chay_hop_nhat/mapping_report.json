@@ -1,0 +1,180 @@
+{
+  "status": "PASS",
+  "completed_at_utc": "2026-12-26T21:58:48.577983+00:00",
+  "sampling": false,
+  "mapping_summary": [
+    {
+      "entity": "user",
+      "train_ids": 987717,
+      "new_validation_ids": 255,
+      "new_test_only_ids": 19,
+      "all_ids": 987991,
+      "min_index": 0,
+      "max_index": 987990,
+      "bijection_passed": true,
+      "train_prefix_passed": true,
+      "parquet_roundtrip_passed": true
+    },
+    {
+      "entity": "item",
+      "train_ids": 3490684,
+      "new_validation_ids": 215981,
+      "new_test_only_ids": 454473,
+      "all_ids": 4161138,
+      "min_index": 0,
+      "max_index": 4161137,
+      "bijection_passed": true,
+      "train_prefix_passed": true,
+      "parquet_roundtrip_passed": true
+    }
+  ],
+  "coverage": [
+    {
+      "cold_group": "warm_user_warm_item",
+      "interactions": 61795767,
+      "missing_mapping": 0,
+      "wrong_embedding_range": 0,
+      "split": "train"
+    },
+    {
+      "cold_group": "cold_user_only",
+      "interactions": 0,
+      "missing_mapping": 0,
+      "wrong_embedding_range": 0,
+      "split": "train"
+    },
+    {
+      "cold_group": "cold_item_only",
+      "interactions": 0,
+      "missing_mapping": 0,
+      "wrong_embedding_range": 0,
+      "split": "train"
+    },
+    {
+      "cold_group": "cold_user_cold_item",
+      "interactions": 0,
+      "missing_mapping": 0,
+      "wrong_embedding_range": 0,
+      "split": "train"
+    },
+    {
+      "cold_group": "warm_user_warm_item",
+      "interactions": 10532839,
+      "missing_mapping": 0,
+      "wrong_embedding_range": 0,
+      "split": "validation"
+    },
+    {
+      "cold_group": "cold_user_only",
+      "interactions": 2361,
+      "missing_mapping": 0,
+      "wrong_embedding_range": 0,
+      "split": "validation"
+    },
+    {
+      "cold_group": "cold_item_only",
+      "interactions": 324144,
+      "missing_mapping": 0,
+      "wrong_embedding_range": 0,
+      "split": "validation"
+    },
+    {
+      "cold_group": "cold_user_cold_item",
+      "interactions": 92,
+      "missing_mapping": 0,
+      "wrong_embedding_range": 0,
+      "split": "validation"
+    },
+    {
+      "cold_group": "warm_user_warm_item",
+      "interactions": 26388792,
+      "missing_mapping": 0,
+      "wrong_embedding_range": 0,
+      "split": "test"
+    },
+    {
+      "cold_group": "cold_user_only",
+      "interactions": 4945,
+      "missing_mapping": 0,
+      "wrong_embedding_range": 0,
+      "split": "test"
+    },
+    {
+      "cold_group": "cold_item_only",
+      "interactions": 1046088,
+      "missing_mapping": 0,
+      "wrong_embedding_range": 0,
+      "split": "test"
+    },
+    {
+      "cold_group": "cold_user_cold_item",
+      "interactions": 203,
+      "missing_mapping": 0,
+      "wrong_embedding_range": 0,
+      "split": "test"
+    }
+  ],
+  "cold_start_policy": {
+    "reference": "train_only",
+    "index_base": 0,
+    "index_dtype": "int64",
+    "index_spaces": "Separate user_index and item_index; no common graph node ID yet.",
+    "train_user_embedding_rows": 987717,
+    "train_item_embedding_rows": 3490684,
+    "lookup_guard": "Only lookup a learned embedding when is_train_known is true; never use a cold registry index in train embedding arrays.",
+    "cold_user": "Implemented Train-only Popularity fallback over Train-known items; frequency = all Train interactions, ties by ascending item_index.",
+    "cold_item": "Exclude from Train-only recommendation candidates; retain all target events and count cold targets as unretrievable in full-set metrics.",
+    "cold_user_and_item": "Use cold-user fallback, cold-item target remains unretrievable.",
+    "evaluation": "Report full-set metrics and warm-only diagnostics separately, with coverage and original denominators. Target behavior, repeat filtering and ranking protocol still need to be finalized.",
+    "train_negative_sampling": "Use only Train-known item indices; do not use validation/test labels to build the training exclusion set.",
+    "future_registry": "Validation/Test raw IDs used solely for identity registration, no learned features/frequencies or graph edges from these splits in training.",
+    "tgn": "New-node causal memory/online evaluation require a separate verified protocol; no claim of implementation here.",
+    "implementation_status": "Implemented TrainOnlyPolicy lookup guards, Train-only Popularity fallback and candidate guards, with executed tests; neural models not trained.",
+    "ranking_repeat_policy": "Allow previously seen items in ranking; event-level target behavior = all four behaviors; full-catalog Recall@20/NDCG@20, full-set denominators plus warm-only diagnostics."
+  },
+  "prior_report_sha256": "338424a6aac4bf287e0d581688cb227a9138fe1615a76d2c2387cf0401ff3107",
+  "inputs_check": "Source manifest paths, sizes and metadata row counts match Step 2; no source content rehash.",
+  "artifacts_sha256": {
+    "cold_start_policy.json": "f092f21033b9a67a4e055c5e3dbab5f0cf422b3750668fd1ad899f7bb772098d",
+    "cold_start_runtime.py": "26831343646290b055844a027bce5371f66ab03c183c18c3aacf78b5afbc87d7",
+    "cold_start_runtime_tests.csv": "3ef15b6fa8b6858d0030d0f5db743f72f589d183063ab210cdf79760b4caa421",
+    "input_manifest.csv": "964c5cea5efeba9403a9c3a2b4df2245622b809507eacba48411dbe9a81c5a1e",
+    "item_mapping_full.parquet": "969f8b52551f8301e5b7e61fd1ed904f0f9d78dcd3b2a07ec318069da1e00a39",
+    "item_mapping_train.parquet": "18f46cc26127757c62a42de941006ded6f9eba92f71ba01679f9a7901b3f77cb",
+    "mapping_coverage.csv": "14e550a3079341e2cb2ca7531ee05955bd241f2eb138d5232775d610e6ac5c80",
+    "mapping_summary.csv": "d256df285ce58651460fd0c07e69a6506c2097efaa104762e9f9867827ef7a5a",
+    "train_popularity.parquet": "617f0fd8209d47df1d8bf9ce504dd10cda3a162498efb3836ab788a9388e0d0f",
+    "user_mapping_full.parquet": "54ec2bc95704d2b8badc4c906780b67c9be0838180bf57a12b5349c4d452c459",
+    "user_mapping_train.parquet": "6dc2ba1641877810e4263d705cd802d4857981c192238b1c8551128db77de8d3"
+  },
+  "runtime_tests": [
+    {
+      "name": "real_cold_user_uses_train_popularity",
+      "passed": true
+    },
+    {
+      "name": "cold_embedding_never_indexed",
+      "passed": true
+    },
+    {
+      "name": "negative_index_rejected",
+      "passed": true
+    },
+    {
+      "name": "cold_candidate_rejected",
+      "passed": true
+    },
+    {
+      "name": "duplicate_candidate_rejected",
+      "passed": true
+    },
+    {
+      "name": "unknown_registry_index_rejected",
+      "passed": true
+    },
+    {
+      "name": "warm_callback_works",
+      "passed": true
+    }
+  ]
+}

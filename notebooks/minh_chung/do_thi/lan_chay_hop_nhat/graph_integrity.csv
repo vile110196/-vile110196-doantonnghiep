@@ -1,0 +1,6 @@
+report,hashes_verified,passed
+01_split_validation/validation_report.json,5,True
+02_user_item_cold_start/cold_start_report.json,10,True
+03_id_mapping/mapping_report.json,11,True
+04_graph_temporal/graph_temporal_report.json,27,True
+05_sampling_leakage/sampling_leakage_report.json,21,True

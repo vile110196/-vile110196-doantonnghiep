@@ -7,8 +7,8 @@ const pythonInVenv = process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/
 const virtualenv = [root, path.dirname(root)]
   .map(parent => path.join(parent, '.venv', pythonInVenv))
   .find(file => fs.existsSync(file));
-const python = process.env.CDTN_TEST_PYTHON || virtualenv || 'python';
-const server = spawn(python, ['-m', 'cdtn.api', '--port', '8775'], {
+const python = process.env.DATN_TEST_PYTHON || virtualenv || 'python';
+const server = spawn(python, ['-m', 'datn.api', '--port', '8775'], {
   cwd: root,
   stdio: 'inherit',
 });

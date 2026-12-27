@@ -1,0 +1,56 @@
+{
+  "status": "STAGE_COMPLETE",
+  "stage": 2,
+  "completed_at_utc": "2026-12-26T22:13:11.006014+00:00",
+  "passed_items": 6,
+  "total_items": 6,
+  "previous_stage_report_sha256": "3f37a3d7713d88601676357a99e5b35ff070e1f638d9018ba02f711153416218",
+  "acceptance": [
+    {
+      "item": "User/Item và cold-start",
+      "passed": true
+    },
+    {
+      "item": "ID mapping liên tục",
+      "passed": true
+    },
+    {
+      "item": "Bipartite Train graph",
+      "passed": true
+    },
+    {
+      "item": "Edge/time/behavior export",
+      "passed": true
+    },
+    {
+      "item": "Temporal neighbor sampling",
+      "passed": true
+    },
+    {
+      "item": "Negative sampling và leakage trước huấn luyện",
+      "passed": true
+    }
+  ],
+  "graph_unique_pairs": 48003309,
+  "graph_directed_edges": 96006618,
+  "temporal_events": 100095231,
+  "sampler_tests": {
+    "neighbor": 48,
+    "negative": 1024,
+    "faults": 15
+  },
+  "source_reports_sha256": {
+    "01_split_validation/validation_report.json": "771158550d10eb1759a147d2195fdbf72c91e486ab8f9d218908031a9dc460fc",
+    "02_user_item_cold_start/cold_start_report.json": "338424a6aac4bf287e0d581688cb227a9138fe1615a76d2c2387cf0401ff3107",
+    "03_id_mapping/mapping_report.json": "a8019b366ab990734152200c359c59717c60b4a3ec6d4cf2aba27343d34709d4",
+    "04_graph_temporal/graph_temporal_report.json": "f03c94392f5d86c314a0b885df703ab7e22aad85e1030beeb949284f42c8264d",
+    "05_sampling_leakage/sampling_leakage_report.json": "8c688fe800860b59acb59feb3659da68a94e11026995a929cc182d320385af04"
+  },
+  "artifacts_sha256": {
+    "artifact_integrity.csv": "84f6bcc0f06583e0ef857d927ab76a706a8978b4ec329a06ace065c56cd126d6",
+    "mapping_acceptance.csv": "287192bf337b7d524376381ece939a55bfa3199acdf53a241ba52748a89c6781",
+    "stage_acceptance.csv": "289fc4e138f896a9a94b64ea12998cf13475150cb93620ba67377e2fdbe8fcc9",
+    "temporal_acceptance.csv": "6f20f73d906fd97731dfc7795de264ba3c7e345b54171a359e4bfe01b04bcd93"
+  },
+  "scope": "Complete graph/data pipeline acceptance; full model training is a later stage."
+}

@@ -1,9 +1,9 @@
 import unittest
 import torch
 
-from cdtn.ranking import stable_top
-from cdtn.diagnose import score
-from cdtn.audit5k import paired_interval
+from datn.ranking import stable_top
+from datn.diagnose import score
+from datn.audit5k import paired_interval
 
 
 class Test5k(unittest.TestCase):

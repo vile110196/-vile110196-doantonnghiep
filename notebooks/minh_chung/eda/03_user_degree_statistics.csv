@@ -1,0 +1,2 @@
+total_users,min_degree,max_degree,mean_degree,median_degree,unique_user_item_edges
+987991,1,710,76.85150978095955,58.0,75928600.0

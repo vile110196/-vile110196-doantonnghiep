@@ -1,0 +1,7 @@
+item,passed,evidence
+Đọc raw 100%,True,CSV SHA-256; streaming 201 chunks
+Kiểm tra/làm sạch,True,55576 ngoài thời gian; các loại lỗi khác bằng 0
+Xuất Clean,True,100095231 dòng tái lập bằng reference
+Chia tập thời gian,True,"Đúng tổng, thời gian, không giao nhau, không thiếu/thừa"
+6 biểu đồ EDA,True,"EDA local chạy đủ, PNG/PDF reviewed"
+Kiểm định/đóng gói EDA,True,Checksum thư mục và ZIP khớp

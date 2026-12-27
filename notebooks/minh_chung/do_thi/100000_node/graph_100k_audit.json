@@ -1,0 +1,18 @@
+{
+  "source_file": "C:\\Users\\ADMIN\\PycharmProjects\\-vile110196-doantonnghiep\\outputs\\04_graph_temporal\\lightgcn\\train_user_item_pairs.parquet",
+  "selection": "Top-degree active nodes from Train",
+  "n_users": 50000,
+  "n_items": 50000,
+  "n_nodes": 100000,
+  "induced_train_edges": 3791970,
+  "edges_drawn_and_exported": 18000,
+  "edge_cap": 18000,
+  "seed": 42,
+  "synthetic_edges": false,
+  "outputs": [
+    "Do_thi_User_Item_100000_node.png",
+    "nodes_user_50000.csv",
+    "nodes_item_50000.csv",
+    "edges_drawn_actual_train.csv"
+  ]
+}
